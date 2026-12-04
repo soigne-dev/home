@@ -14,7 +14,8 @@ import {
 import { ArchitectureFlow } from './components/ArchitectureFlow';
 import { HeroBackdrop } from './components/HeroBackdrop';
 
-const GITHUB_URL = 'https://github.com/soigne-ci/soigne';
+const GITHUB_URL = 'https://github.com/soigne-dev/soigne-ci';
+const NPM_URL = 'https://www.npmjs.com/package/soigne-ci';
 
 const LANGUAGES = [
   { name: 'JavaScript / TypeScript', exts: '.js, .ts, .jsx, .tsx', check: 'node --check', test: 'npm test -- --bail' },
@@ -24,13 +25,14 @@ const LANGUAGES = [
   { name: 'Java', exts: '.java', check: 'javac', test: 'mvn test' },
 ];
 
-const DOCKER_SNIPPET = `git clone ${GITHUB_URL}.git
-cd soigne
-docker compose up -d
-# Open http://localhost:8080`;
+const INIT_SNIPPET = `# 1. Generate soigne.config.json (auto-creates encryptionKey)
+npx soigne-ci init
 
-const NPX_SNIPPET = `# Self-hosted Node + Docker + Postgres
-npx soigne --api-port 3001 --ui-port 5173`;
+# 2. Boot backend, frontend & Postgres schema
+npx soigne-ci`;
+
+const PROD_SNIPPET = `# Custom ports or production reverse-proxy domain
+npx soigne-ci --ui-port 8080 --api-port 4000 --api-url https://soigne.company.com/api`;
 
 function CopyButton({ text }: { text: string }) {
   const [copied, setCopied] = useState(false);
@@ -92,7 +94,7 @@ export default function App() {
           <a href="#" className="brand">
             <img src="./GitHeal_AI_Health_Logo.png" alt="Soigné logo" />
             <span>Soigné</span>
-            <span className="brand-pill">v1.0 • MIT</span>
+            <span className="brand-pill">npm: soigne-ci</span>
           </a>
 
           <nav className="nav-links">
@@ -100,15 +102,20 @@ export default function App() {
             <a href="#gemini">Gemini BYOK</a>
             <a href="#features">Features</a>
             <a href="#languages">Languages</a>
-            <a href="#quickstart">Deploy</a>
+            <a href="#quickstart">Quickstart</a>
           </nav>
 
-          <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="nav-github">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
-            </svg>
-            GitHub
-          </a>
+          <div className="nav-actions">
+            <a href={NPM_URL} target="_blank" rel="noreferrer" className="nav-npm">
+              npm i soigne-ci
+            </a>
+            <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="nav-github">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+              </svg>
+              GitHub
+            </a>
+          </div>
         </div>
       </header>
 
@@ -119,7 +126,7 @@ export default function App() {
           <div className="container hero-container">
             <div className="hero-eyebrow hero-animate">
               <span className="eyebrow-dot" aria-hidden="true" />
-              <span>SELF-HOSTED CI/CD APPLIANCE • GEMINI BYOK</span>
+              <span>NOW ON NPM: NPX SOIGNE-CI • GEMINI BYOK • MIT</span>
             </div>
 
             <h1 className="hero-animate hero-delay-1">
@@ -128,18 +135,19 @@ export default function App() {
             </h1>
 
             <p className="hero-sub hero-animate hero-delay-2">
-              Soigné watches your GitHub Organization workflows, synthesizes surgical patches with
-              your own Gemini key, verifies them inside isolated Docker containers, and opens
-              reviewable Draft PRs.
+              Run <code className="inline-code">npx soigne-ci init</code> and{' '}
+              <code className="inline-code">npx soigne-ci</code> on your own server. Soigné
+              watches your GitHub Organization workflows, patches failures with your Gemini key,
+              verifies inside isolated Docker containers, and opens reviewable Draft PRs.
             </p>
 
             <div className="hero-cta-row hero-animate hero-delay-3">
               <a href="#quickstart" className="btn-primary">
-                Deploy Self-Hosted
+                npx soigne-ci init
                 <ArrowRight size={15} />
               </a>
-              <a href="#architecture" className="btn-ghost">
-                Explore Architecture
+              <a href={NPM_URL} target="_blank" rel="noreferrer" className="btn-ghost">
+                View on npm
               </a>
             </div>
 
@@ -417,26 +425,29 @@ export default function App() {
         <section id="quickstart" className="section section-alt">
           <div className="container">
             <div className="section-head reveal">
-              <div className="kicker">Deploy</div>
-              <h2>Self-Host in One Command</h2>
-              <p>Run centrally for your organization or try locally on your machine.</p>
+              <div className="kicker">Quickstart via npm</div>
+              <h2>Initialize &amp; Boot in 60 Seconds</h2>
+              <p>
+                Configure ports and Postgres once in <code className="inline-code">soigne.config.json</code>,
+                then add your Gemini BYOK key encrypted in the Settings UI.
+              </p>
             </div>
 
             <div className="grid-2 reveal">
               <div className="snippet">
                 <div className="snippet-top">
-                  <span>Team / Server (Docker Compose)</span>
-                  <CopyButton text={DOCKER_SNIPPET} />
+                  <span>1. Initialize &amp; Start (npx soigne-ci)</span>
+                  <CopyButton text={INIT_SNIPPET} />
                 </div>
-                <pre>{DOCKER_SNIPPET}</pre>
+                <pre>{INIT_SNIPPET}</pre>
               </div>
 
               <div className="snippet">
                 <div className="snippet-top">
-                  <span>Local Dev / CLI</span>
-                  <CopyButton text={NPX_SNIPPET} />
+                  <span>2. Custom Ports / Production Domain</span>
+                  <CopyButton text={PROD_SNIPPET} />
                 </div>
-                <pre>{NPX_SNIPPET}</pre>
+                <pre>{PROD_SNIPPET}</pre>
               </div>
             </div>
           </div>
@@ -445,10 +456,15 @@ export default function App() {
 
       <footer className="footer">
         <div className="container footer-inner">
-          <span>Soigné — Autonomous Self-Healing CI/CD Engine • MIT License</span>
-          <a href={GITHUB_URL} target="_blank" rel="noreferrer">
-            github.com/soigne-ci/soigne
-          </a>
+          <span>Soigné (soigne-ci) — Autonomous Self-Healing CI/CD Engine • MIT License</span>
+          <div style={{ display: 'flex', gap: 18 }}>
+            <a href={NPM_URL} target="_blank" rel="noreferrer">
+              npmjs.com/package/soigne-ci
+            </a>
+            <a href={GITHUB_URL} target="_blank" rel="noreferrer">
+              github.com/soigne-dev/soigne-ci
+            </a>
+          </div>
         </div>
       </footer>
     </>
